@@ -64,3 +64,68 @@ zeroFrame.cmd("serverInfo", {}, (server_info) => {
         console.log("Theming not supported. Please upgrade your ZeroNet version.")
     }
 })
+
+/* Plasmmer-style responsive navigation shared by Gamlr pages. */
+document.addEventListener("DOMContentLoaded", function () {
+    var header = document.querySelector("header");
+    if (!header || header.querySelector(".site-nav")) return;
+
+    var logo = header.querySelector("logo");
+    var signIn = header.querySelector('a[title*="Login with your Plasmmer account"]');
+    var signInHref = signIn ? signIn.getAttribute("href") : "https://accounts.plasmmer.com/login?redirectto=gamlr.github.io";
+    var oldNav = header.querySelector("nav");
+    if (oldNav) oldNav.remove();
+    if (signIn) signIn.remove();
+
+    var navItems = [
+        { label: "Press", href: "/press/" },
+        { label: "About", href: "/about.html" },
+        { label: "Games", href: "/games.html" },
+        { label: "Sign-in", href: signInHref, signIn: true }
+    ];
+
+    var nav = document.createElement("nav");
+    nav.className = "site-nav";
+    nav.setAttribute("aria-label", "Main navigation");
+
+    navItems.forEach(function (item) {
+        var link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.label;
+        link.className = "desktop-nav" + (item.signIn ? " sign-in-link" : "");
+        if (item.signIn) {
+            link.title = "Login with your Plasmmer account";
+            link.innerHTML = '<span class="original-sign-in-mark" aria-hidden="true"></span> Sign-in';
+        }
+        nav.appendChild(link);
+    });
+
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "mobile-menu-toggle";
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "mobile-menu");
+    toggle.innerHTML = '<img src="/icon.svg" alt="" class="menu-brand-icon"><span class="hamburger-glyph" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+    var menu = document.createElement("div");
+    menu.className = "mobile-menu";
+    menu.id = "mobile-menu";
+    navItems.forEach(function (item) {
+        var link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.label;
+        menu.appendChild(link);
+    });
+
+    toggle.addEventListener("click", function () {
+        var isOpen = menu.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        toggle.querySelector(".hamburger-glyph").classList.toggle("is-open", isOpen);
+    });
+
+    nav.appendChild(toggle);
+    nav.appendChild(menu);
+    header.appendChild(nav);
+});
