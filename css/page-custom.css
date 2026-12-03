@@ -107,3 +107,167 @@ button.color:hover{background:#fff;color:#00964a}
     top: 118px;
     font-size: 24px;
 }
+
+
+/* Purple pearlescent atmosphere, matching Plasmmer's grain-and-gradient treatment. */
+:root {
+    --gamlr-purple: #603a98;
+    --gamlr-purple-deep: #39205f;
+    --gamlr-purple-dark: #24123f;
+    --gamlr-lilac: #e9d8ff;
+    --gamlr-pink: #ffc8ee;
+    --gamlr-blue: #b8d5ff;
+}
+body {
+    position: relative;
+    isolation: isolate;
+    background: #302047 !important;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(255, 198, 244, .42), transparent 42%),
+        radial-gradient(ellipse at 88% 16%, rgba(166, 151, 255, .38), transparent 39%),
+        radial-gradient(ellipse at 52% 94%, rgba(151, 202, 255, .34), transparent 48%),
+        linear-gradient(135deg, #382052 0%, #50306e 48%, #292044 100%);
+    background-attachment: fixed;
+    mix-blend-mode: screen;
+}
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .13;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+}
+.header, header {
+    background: linear-gradient(110deg, #603a98 0%, #7955b0 32%, #603a98 62%, #9472c7 100%) !important;
+    background-size: 220% 100%;
+    animation: gamlr-topbar-shimmer 12s ease-in-out infinite;
+    border-bottom: 1px solid rgba(35, 15, 62, .35);
+    box-shadow: 0 5px 20px rgba(22, 8, 42, .3);
+}
+@keyframes gamlr-topbar-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    padding: 0 12px !important;
+    overflow: visible !important;
+}
+header > logo,
+header > a:has(> logo) {
+    flex: 0 1 140px !important;
+    max-width: calc(100% - 78px) !important;
+}
+.site-nav {
+    float: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    height: 53px !important;
+    margin: 0 !important;
+}
+.site-nav .desktop-nav {
+    color: #f6edff !important;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 7px;
+}
+.site-nav .desktop-nav:hover { background: rgba(255,255,255,.18); }
+.site-nav .sign-in-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-height: 38px !important;
+    padding: 3px 10px !important;
+    border: 1px solid #d5d0dc !important;
+    border-radius: 4px !important;
+    background: #f8f9fa !important;
+    color: #34303b !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,.13) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+.original-sign-in-mark {
+    display: inline-block;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    background: url("https://web.archive.org/web/20230405192028/https://orgut.co/PF.Site/flavors/bootstrap/assets/logos/logo_default.png") no-repeat 0 0;
+    background-size: 132px;
+}
+.mobile-menu-toggle, .mobile-menu { display: none; }
+.mobile-menu-toggle {
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 64px;
+    min-height: 43px;
+    padding: 5px 9px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 8px;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    cursor: pointer;
+}
+.menu-brand-icon { width: 25px; height: 25px; object-fit: contain; }
+.hamburger-glyph { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 18px; height: 18px; }
+.hamburger-glyph i { display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: transform .18s ease, opacity .18s ease; }
+.hamburger-glyph.is-open i:first-child { transform: translateY(6px) rotate(45deg); }
+.hamburger-glyph.is-open i:nth-child(2) { opacity: 0; }
+.hamburger-glyph.is-open i:last-child { transform: translateY(-6px) rotate(-45deg); }
+.mobile-menu.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 53px;
+    right: 10px;
+    min-width: 170px;
+    padding: 7px;
+    border: 1px solid rgba(87, 55, 125, .35);
+    border-radius: 0 0 10px 10px;
+    background: rgba(244, 235, 255, .97);
+    box-shadow: 0 8px 20px rgba(24, 8, 42, .28);
+    z-index: 6000;
+}
+.mobile-menu a {
+    color: #50306e !important;
+    padding: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+}
+.mobile-menu a:hover { background: rgba(125, 82, 174, .14); }
+.footer, footer {
+    background: var(--gamlr-purple-deep) !important;
+    color: #f4eaff !important;
+}
+footer a, copyright, copyright a { color: #f4eaff !important; }
+footer .social-icons a[href*="youtube.com"],
+footer > a[href*="framework.js.org"],
+copyright a[href*="aragon.plasmmer.com"] img { display: none !important; }
+@media (max-width: 700px) {
+    .site-nav .desktop-nav { display: none !important; }
+    .site-nav .mobile-menu-toggle { display: inline-flex !important; }
+    header > logo,
+    header > a:has(> logo) { max-width: calc(100% - 74px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body::before { background-attachment: scroll; }
+    .header, header { animation: none; }
+    .hamburger-glyph i { transition: none; }
+}
