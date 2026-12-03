@@ -15,3 +15,9 @@ Link to other games' demos
 -
 -
 List GAME@Polygon token CoinGecko
+
+
+Footer/social cleanup:
+- YouTube social icon hidden from the footer for now; restore only when intentionally re-enabled.
+- Aragon badge icon hidden from the footer; retain the DAO text attribution/link.
+- Framework.js footer badge hidden; revisit if/when the framework credit is needed again.
